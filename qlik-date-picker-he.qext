@@ -1,0 +1,14 @@
+{
+    "name": "Date Picker (Hebrew)",
+    "type": "visualization",
+    "description": "Hebrew date picker with olive-sage theme. Based on qlik-date-picker v2.39.0.\nVersion: 2.39.0-he",
+    "version": "1.0.0",
+    "icon": "calendar",
+    "preview": "preview.png",
+    "keywords": "qlik-sense, visualization, date-picker, hebrew",
+    "author": "Eli Gohar (based on Nodier Torres)",
+    "license": "MIT",
+    "dependencies": {
+        "qlik-sense": ">=5.5.x"
+    }
+}
