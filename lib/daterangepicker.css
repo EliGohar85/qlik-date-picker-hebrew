@@ -1,0 +1,625 @@
+/* ==========================================================================
+   Qlik Date Picker – Hebrew RTL Edition
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap');
+
+/* ---------- z-index fix ---------- */
+#grid .qv-gridcell.zoom,
+.sheet-list #grid .qv-gridcell.zoom {
+    z-index: 2 !important;
+}
+
+/* ---------- Extension wrapper ---------- */
+.qv-mode-edit .qv-object-qlik-date-picker-he .qv-object-content-container div.requirements span {
+    text-align: center;
+}
+
+.qv-object-qlik-date-picker-he {
+    container-type: inline-size;
+}
+
+.qv-object-qlik-date-picker-he .show-range {
+    background: #F9FAF9 !important;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    display: block;
+    position: relative;
+    padding: 8px 14px 8px 30px;
+    font-family: 'Heebo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #404040 !important;
+    text-align: right;
+    direction: rtl;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+}
+
+.qv-object-qlik-date-picker-he .show-range .lui-icon--calendar {
+    display: none !important;
+}
+
+.qv-object-qlik-date-picker-he .show-range span {
+    text-align: right;
+}
+
+.qv-object-qlik-date-picker-he .show-range .lui-button__caret {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none !important;
+}
+
+.qv-object-qlik-date-picker-he .lui-icon--camera,
+.qv-object-qlik-date-picker-he .lui-icon--expand {
+    display: none;
+}
+
+/* ---------- Main dropdown container ---------- */
+.qlik-daterangepicker {
+    background: #fff !important;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.06);
+    color: #404040 !important;
+    left: 20px;
+    margin: 1px auto auto;
+    min-width: 250px;
+    opacity: 1;
+    position: absolute;
+    top: 100px;
+    transition: opacity .2s ease-out;
+    width: 278px;
+    z-index: 1;
+    font-family: 'Heebo', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+.qlik-daterangepicker * {
+    box-sizing: border-box;
+}
+
+/* ---------- Hide triangle arrows ---------- */
+.qlik-daterangepicker:after,
+.qlik-daterangepicker:before {
+    display: none !important;
+}
+
+/* ---------- Open directions ---------- */
+.qlik-daterangepicker.opensleft:before { right: 9px; }
+.qlik-daterangepicker.opensleft:after { right: 10px; }
+.qlik-daterangepicker.openscenter:after,
+.qlik-daterangepicker.openscenter:before {
+    left: 0; margin-left: auto; margin-right: auto; right: 0; width: 0;
+}
+.qlik-daterangepicker.opensright:before { left: 44px; }
+.qlik-daterangepicker.opensright:after { left: 45px; }
+
+/* ---------- Dropup ---------- */
+.qlik-daterangepicker.dropup { margin-top: -5px; }
+.qlik-daterangepicker.dropup:before {
+    border-bottom: initial; border-top: 7px solid #e0e0e0; bottom: -7px; top: auto;
+}
+.qlik-daterangepicker.dropup:after {
+    border-bottom: initial; border-top: 6px solid #fff; bottom: -6px; top: auto;
+}
+
+/* ---------- Dropdown menu mode ---------- */
+.qlik-daterangepicker.dropdown-menu {
+    height: 310px;
+    max-width: none;
+    z-index: 2 !important;
+}
+
+/* ---------- Single mode ---------- */
+.qlik-daterangepicker.single .calendar,
+.qlik-daterangepicker.single .ranges {
+    float: none;
+}
+
+/* ---------- Show calendar ---------- */
+.qlik-daterangepicker.show-calendar .calendar {
+    display: block;
+}
+
+/* ---------- Error ---------- */
+.qlik-daterangepicker .error_nodata {
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 4px;
+    color: #c55 !important;
+}
+
+/* ---------- Calendar panels ---------- */
+.qlik-daterangepicker .calendar {
+    display: none;
+    margin: 8px;
+    max-width: 270px;
+}
+
+.qlik-daterangepicker .calendar.single .calendar-table {
+    border: none;
+}
+
+.qlik-daterangepicker .calendar td,
+.qlik-daterangepicker .calendar th {
+    min-width: 32px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.qlik-daterangepicker .calendar th {
+    opacity: 1 !important;
+    color: #009845 !important;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.qlik-daterangepicker .calendar.active th {
+    opacity: 1;
+}
+
+/* Active input highlight */
+.qlik-daterangepicker .calendar.active .input-mini {
+    border: 1px solid #009845 !important;
+    box-shadow: 0 0 0 2px rgba(0, 152, 69, 0.25) !important;
+    transition: none;
+}
+
+/* ---------- Calendar table — RTL for Hebrew day columns ---------- */
+.qlik-daterangepicker .calendar-table {
+    background: #fff !important;
+    border: 1px solid #fff !important;
+    border-radius: 4px;
+    padding: 4px;
+}
+
+.qlik-daterangepicker table {
+    background-color: transparent !important;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 0;
+    width: 100%;
+    direction: rtl;
+}
+
+/* ---------- Table cells ---------- */
+.qlik-daterangepicker td,
+.qlik-daterangepicker th {
+    cursor: pointer;
+    height: 28px;
+    padding: 4px;
+    text-align: center;
+    white-space: nowrap;
+    width: 28px;
+    font-size: 13px;
+    color: #404040 !important;
+    border-radius: 14px;
+}
+
+.qlik-daterangepicker td.available .btn:hover,
+.qlik-daterangepicker th.available .btn:hover {
+    background-color: rgba(0, 152, 69, 0.08) !important;
+}
+
+.qlik-daterangepicker td.week,
+.qlik-daterangepicker th.week {
+    color: #ccc !important;
+    font-size: 80%;
+}
+
+/* ---------- Off / disabled ---------- */
+.qlik-daterangepicker td.off,
+.qlik-daterangepicker td.off.end-date,
+.qlik-daterangepicker td.off.in-range,
+.qlik-daterangepicker td.off.start-date {
+    background-color: #fff !important;
+    color: #bbb !important;
+}
+
+/* ---------- Month / nav headers ---------- */
+.qlik-daterangepicker th.month,
+.qlik-daterangepicker th.next,
+.qlik-daterangepicker th.prev {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.qlik-daterangepicker th.month {
+    width: auto;
+    color: #333 !important;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* Navigation arrows: circular bordered buttons */
+.qlik-daterangepicker th.next,
+.qlik-daterangepicker th.prev {
+    height: 35px;
+    opacity: 1;
+    width: 35px;
+}
+
+.qlik-daterangepicker th.next .btn,
+.qlik-daterangepicker th.prev .btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50% !important;
+    border: 1px solid #ccc !important;
+    background: #fff !important;
+    color: #555 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: all 0.15s ease;
+}
+
+.qlik-daterangepicker th.next .btn:hover,
+.qlik-daterangepicker th.prev .btn:hover {
+    border-color: #009845 !important;
+    background: #e6f7ef !important;
+    color: #009845 !important;
+}
+
+.qlik-daterangepicker th.next.disabled,
+.qlik-daterangepicker th.prev.disabled {
+    cursor: default;
+    opacity: .4;
+}
+
+/* Flip arrow icons — table direction:rtl swaps prev/next cell positions */
+.qlik-daterangepicker th.prev .lui-icon--previous,
+.qlik-daterangepicker th.next .lui-icon--next {
+    display: inline-block;
+    transform: scaleX(-1);
+}
+
+/* ---------- Disabled / nodata ---------- */
+.qlik-daterangepicker option.disabled,
+.qlik-daterangepicker td.disabled {
+    color: #bbb !important;
+    cursor: default;
+}
+
+.qlik-daterangepicker td.nodata {
+    color: #bbb !important;
+}
+
+/* ---------- Hover ---------- */
+.qlik-daterangepicker td.available:hover {
+    background-color: rgba(0, 152, 69, 0.1) !important;
+}
+
+/* ---------- Selection states ---------- */
+.qlik-daterangepicker td.stateL,
+.qlik-daterangepicker td.stateS {
+    background-color: #009845 !important;
+    color: #fff !important;
+}
+
+.qlik-daterangepicker td.available.stateL:hover,
+.qlik-daterangepicker td.available.stateS:hover {
+    background-color: rgba(138, 154, 91, 0.75) !important;
+}
+
+.qlik-daterangepicker td.stateA,
+.qlik-daterangepicker.in-selection td.stateS {
+    /*background-color: #d4f0e3 !important;*/
+    color: #404040 !important;
+}
+
+.qlik-daterangepicker td.stateX {
+    background-color: #c5c5c5 !important;
+    color: #fff !important;
+}
+
+.qlik-daterangepicker td.stateO {
+    background-color: #fff !important;
+    font-weight: 600;
+    color: #404040 !important;
+}
+
+.qlik-daterangepicker.in-selection td.available:hover,
+.qlik-daterangepicker.in-selection td.end-date,
+.qlik-daterangepicker.in-selection td.start-date {
+    background-color: #007a38 !important;
+    box-shadow: inset 0 -2px 0 0 rgba(0,0,0,0.08);
+    color: #fff !important;
+}
+
+.qlik-daterangepicker.in-selection td.in-range {
+    background-color: #4db87e !important;
+    color: #fff !important;
+}
+
+/* Start/end border radius – RTL: start on right, end on left */
+/* .qlik-daterangepicker td.start-date { border-radius: 0 4px 4px 0; } */
+/* .qlik-daterangepicker td.end-date { border-radius: 4px 0 0 4px; } */
+/* .qlik-daterangepicker td.start-date.end-date { border-radius: 4px; } */
+
+/* ---------- Empty cells ---------- */
+.qlik-daterangepicker td.empty {
+    background-color: #fff !important;
+    color: #fff !important;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* ---------- Selects ---------- */
+.qlik-daterangepicker select.monthselect,
+.qlik-daterangepicker select.yearselect {
+    cursor: default;
+    font-size: 12px;
+    height: auto;
+    margin: 0;
+    padding: 1px;
+    background: #fff !important;
+    color: #333 !important;
+    font-family: 'Heebo', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+.qlik-daterangepicker select.monthselect { margin-right: 2%; width: 56%; }
+.qlik-daterangepicker select.yearselect { width: 40%; }
+
+.qlik-daterangepicker select.ampmselect,
+.qlik-daterangepicker select.hourselect,
+.qlik-daterangepicker select.minuteselect,
+.qlik-daterangepicker select.secondselect {
+    margin-bottom: 0;
+    width: 50px;
+}
+
+/* ---------- Date inputs — icon on left, text centered ---------- */
+.qlik-daterangepicker .input-mini {
+    border: 1px solid #ddd !important;
+    border-radius: 8px;
+    color: #333 !important;
+    background: #fff !important;
+    display: block;
+    height: 34px;
+    line-height: 34px;
+    margin: 0 0 5px;
+    padding: 0 10px 0 28px;
+    vertical-align: middle;
+    width: 100%;
+    font-family: 'Heebo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 13px;
+    text-align: center;
+}
+
+.qlik-daterangepicker .qlik-daterangepicker_input {
+    position: relative;
+}
+
+.qlik-daterangepicker .qlik-daterangepicker_input i {
+    left: 8px;
+    right: auto !important;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #009845 !important;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ---------- Calendar time ---------- */
+.qlik-daterangepicker .calendar-time {
+    line-height: 30px;
+    margin: 5px auto;
+    padding-left: 28px;
+    position: relative;
+    text-align: center;
+}
+
+.qlik-daterangepicker .calendar-time select.disabled {
+    color: #ccc !important;
+    cursor: default;
+}
+
+/* ---------- Ranges sidebar — RTL text, on the RIGHT ---------- */
+.qlik-daterangepicker .ranges {
+    /*background-color: #fafafa !important; */
+    color: #444 !important;
+    float: none;
+    font-size: 11px;
+    height: 310px;
+    text-align: right;
+    direction: rtl;
+    border-left: 1px solid #eee;
+    border-right: none;
+    font-family: 'Heebo', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+.qlik-daterangepicker .ranges .header {
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 8px;
+    margin-top: 4px;
+    color: #333 !important;
+}
+
+.qlik-daterangepicker .ranges ul {
+    list-style: none;
+    margin-top: 8px;
+    padding: 0 0 8px;
+}
+
+.qlik-daterangepicker .ranges li {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 6px;
+    color: #444 !important;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 2px;
+    margin-top: 4px;
+    padding: 8px 12px;
+    transition: background-color 0.15s ease;
+}
+
+.qlik-daterangepicker .ranges li:hover {
+    background-color: rgba(138, 154, 91, 0.12) !important;
+    color: #006b30 !important;
+}
+
+.qlik-daterangepicker .ranges li.active {
+    background-color: #009845 !important;
+    color: #fff !important;
+}
+
+.qlik-daterangepicker .ranges li.disabled {
+    background-color: transparent !important;
+    color: #aaa !important;
+    cursor: default;
+    font-weight: 400;
+    pointer-events: none;
+}
+
+/* ---------- Buttons ---------- */
+.qlik-daterangepicker .btn {
+    background-image: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    display: inline-block;
+    font-weight: 400;
+    margin-bottom: 0;
+    text-align: center;
+    -ms-touch-action: manipulation;
+    touch-action: manipulation;
+    vertical-align: middle;
+    white-space: nowrap;
+    font-family: 'Heebo', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+.qlik-daterangepicker .btn-default {
+    background-color: #fff !important;
+    border-color: #ccc !important;
+    color: #333 !important;
+}
+
+.qlik-daterangepicker .btn-xs {
+    border-radius: 3px;
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 1px 8px;
+}
+
+.qlik-daterangepicker .disabled .btn {
+    color: #aaa !important;
+    cursor: default;
+    pointer-events: none;
+}
+
+.qlik-daterangepicker .hide {
+    display: none;
+}
+
+/* ==========================================================================
+   LAYOUT — Flexbox for correct Hebrew ordering
+   DOM order: dpleft(current/אפריל) | dpright(next/מאי) | ranges
+   Visual order: dpright(מאי) | dpleft(אפריל) | ranges(presets)
+   ========================================================================== */
+@media screen and (max-height: 480px),
+screen and (max-width: 768px) {
+    .qlik-daterangepicker {
+        overflow-y: auto;
+    }
+    .qlik-daterangepicker .error_nodata {
+        margin: 8px;
+    }
+}
+
+@media (min-width: 564px) {
+    .qlik-daterangepicker {
+        width: auto;
+    }
+    .qlik-daterangepicker .calendar,
+    .qlik-daterangepicker .ranges {
+        float: left;
+    }
+    .qlik-daterangepicker .ranges ul {
+        width: 160px;
+    }
+    .qlik-daterangepicker.single .calendar,
+    .qlik-daterangepicker.single .ranges {
+        float: left;
+    }
+    .qlik-daterangepicker.single .ranges ul {
+        width: 100%;
+    }
+    .qlik-daterangepicker.single .calendar.dpleft {
+        clear: none;
+    }
+    .qlik-daterangepicker .calendar.dpleft {
+        clear: left;
+        margin-right: 0;
+    }
+    .qlik-daterangepicker .calendar.dpleft .calendar-table {
+        border-bottom-right-radius: 0;
+        border-right: none;
+        border-top-right-radius: 0;
+        padding-right: 12px;
+    }
+    .qlik-daterangepicker .calendar.dpright {
+        margin-left: 0;
+    }
+    .qlik-daterangepicker .calendar.dpright .calendar-table {
+        border-bottom-left-radius: 0;
+        border-left: none;
+        border-top-left-radius: 0;
+    }
+    .qlik-daterangepicker .dpleft .qlik-daterangepicker_input {
+        padding-right: 12px;
+    }
+}
+
+@media (min-width: 730px) {
+    .qlik-daterangepicker .ranges {
+        float: left;
+        width: auto;
+    }
+    .qlik-daterangepicker .calendar.dpleft {
+        clear: none;
+    }
+}
+
+/* ---------- Overflow fix for Qlik Cloud ---------- */
+.qv-object-qlik-date-picker-he .qv-object-content-container {
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.qv-object-qlik-date-picker-he .qv-object-content {
+    overflow: visible !important;
+}
+
+/* ---------- Object background ---------- */
+.qv-object-qlik-date-picker-he {
+    background-color: #F9FAF9 !important;
+	border: none !important;
+    box-shadow: none !important;
+}
+
+.qv-object-qlik-date-picker-he .qv-inner-object {
+    border: none !important;
+    background-color: #F9FAF9 !important;
+}
+
+/* ---------- Responsive font size ---------- */
+@container (max-width: 300px) {
+    .qv-object-qlik-date-picker-he .show-range { font-size: 14px; }
+}
+@container (max-width: 220px) {
+    .qv-object-qlik-date-picker-he .show-range { font-size: 13px; }
+}
+@container (max-width: 160px) {
+    .qv-object-qlik-date-picker-he .show-range { font-size: 12px; }
+}
